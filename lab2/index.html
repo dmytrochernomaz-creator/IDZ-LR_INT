@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Лабораторна робота 2</title>
+    <style>
+      input[type="radio"] {
+        display: none;
+      }
+
+      .tabs {
+        display: flex;
+        margin-bottom: 10px;
+      }
+
+      .tabs label {
+        padding: 8px 16px;
+        margin-right: 5px;
+        cursor: pointer;
+        background: #f0f0f0;
+        border: 1px solid #ccc;
+        border-bottom: none;
+      }
+
+      input#tab1:checked ~ .tabs label[for="tab1"],
+      input#tab2:checked ~ .tabs label[for="tab2"],
+      input#tab3:checked ~ .tabs label[for="tab3"] {
+        background: white;
+        font-weight: bold;
+        border-top: 2px solid black;
+      }
+
+      .tab-content {
+        border: 1px solid #ccc;
+        padding: 15px;
+        background: white;
+      }
+
+      .content {
+        display: none;
+      }
+
+      #tab1:checked ~ .tab-content #content1,
+      #tab2:checked ~ .tab-content #content2,
+      #tab3:checked ~ .tab-content #content3 {
+        display: block;
+      }
+
+      .positioned {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        background: lightblue;
+        padding: 10px;
+      }
+
+      .float-box {
+        float: left;
+        width: 150px;
+        height: 150px;
+        background-color: peachpuff;
+        margin: 10px 15px 10px 0;
+      }
+
+      .clearfix::after {
+        content: "";
+        display: table;
+        clear: both;
+      }
+    </style>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <h1>Черномаз Дмитро</h1>
+    <h2>Варіант 0</h2>
+
+    <div class="positioned">Позиціонований блок</div>
+
+    <input type="radio" name="tabs" id="tab1" checked />
+    <input type="radio" name="tabs" id="tab2" />
+    <input type="radio" name="tabs" id="tab3" />
+
+    <div class="tabs">
+      <label for="tab1">Вкладка 1</label>
+      <label for="tab2">Вкладка 2</label>
+      <label for="tab3">Вкладка 3</label>
+    </div>
+
+    <div class="tab-content">
+      <div class="content" id="content1">
+        <h3>sample content 1</h3>
+        <p>Це текст першої вкладки. Lorem ipsum dolor sit amet.</p>
+      </div>
+      <div class="content" id="content2">
+        <h3>sample content 2</h3>
+        <p>
+          Pellentesque hendrerit, lorem luctus porttitor vestibulum, eros sapien
+          mattis libero, euismod congue neque nisi at ipsum.
+        </p>
+      </div>
+      <div class="content" id="content3">
+        <h3>sample content 3</h3>
+        <p>Це текст третьої вкладки. Curabitur blandit tempus porttitor.</p>
+      </div>
+    </div>
+
+    <div class="clearfix" style="margin-top: 100px">
+      <div class="float-box">Лівий блок</div>
+      <p>
+        Це текст, який обтікає блок. Lorem ipsum dolor sit amet, consectetur
+        adipiscing elit. Integer nec odio. Praesent libero. Sed cursus ante
+        dapibus diam.
+      </p>
+    </div>
+  </body>
+</html>

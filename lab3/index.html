@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Лабораторна робота 3</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        padding: 20px;
+      }
+
+      .gallery-container {
+        display: flex;
+      }
+
+      .gallery {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin-right: 20px;
+      }
+
+      .gallery img {
+        border: 2px solid #999;
+        cursor: pointer;
+        max-width: 150px;
+      }
+
+      .gallery img.selected {
+        border-color: red;
+      }
+
+      .controls,
+      .edit {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      input[type="number"] {
+        width: 60px;
+      }
+
+      label {
+        display: flex;
+        gap: 5px;
+        align-items: center;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Черномаз Дмитро</h1>
+    <h2>Варіант 2</h2>
+
+    <div class="gallery-container">
+      <div class="gallery" id="gallery">
+        <img src="./images/1.png" alt="Зображення 1" />
+        <img src="./images/2.png" alt="Зображення 2" />
+        <img src="./images/3.png" alt="Зображення 3" />
+      </div>
+
+      <div class="controls">
+        <button onclick="move('up')">Вище</button>
+        <button onclick="move('down')">Нижче</button>
+      </div>
+
+      <div class="edit">
+        <label
+          >Ширина:
+          <input type="number" id="widthInput" onchange="updateImage()" />
+          px</label
+        >
+        <label
+          >Висота:
+          <input type="number" id="heightInput" onchange="updateImage()" />
+          px</label
+        >
+        <label
+          >Рамка:
+          <input type="number" id="borderInput" onchange="updateImage()" />
+          px</label
+        >
+        <label
+          >Alt: <input type="text" id="altInput" onchange="updateImage()"
+        /></label>
+      </div>
+    </div>
+
+    <script>
+      const gallery = document.getElementById("gallery");
+      let selectedImg = null;
+
+      gallery.querySelectorAll("img").forEach((img) => {
+        img.addEventListener("click", () => {
+          gallery
+            .querySelectorAll("img")
+            .forEach((i) => i.classList.remove("selected"));
+          img.classList.add("selected");
+          selectedImg = img;
+
+          document.getElementById("widthInput").value = img.width;
+          document.getElementById("heightInput").value = img.height;
+          document.getElementById("borderInput").value = parseInt(
+            getComputedStyle(img).borderWidth
+          );
+          document.getElementById("altInput").value = img.alt;
+        });
+      });
+
+      function move(direction) {
+        if (!selectedImg) return;
+
+        const current = selectedImg;
+        const sibling =
+          direction === "up"
+            ? current.previousElementSibling
+            : current.nextElementSibling;
+
+        if (sibling) {
+          direction === "up"
+            ? gallery.insertBefore(current, sibling)
+            : gallery.insertBefore(sibling, current);
+        }
+      }
+
+      function updateImage() {
+        if (!selectedImg) return;
+
+        const width = document.getElementById("widthInput").value;
+        const height = document.getElementById("heightInput").value;
+        const border = document.getElementById("borderInput").value;
+        const alt = document.getElementById("altInput").value;
+
+        selectedImg.style.width = width + "px";
+        selectedImg.style.height = height + "px";
+        selectedImg.style.borderWidth = border + "px";
+        selectedImg.alt = alt;
+      }
+    </script>
+  </body>
+</html>
